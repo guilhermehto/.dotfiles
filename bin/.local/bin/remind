@@ -1,0 +1,98 @@
+#!/usr/bin/env bash
+#
+# remind
+#
+# Schedules reminders as Taskwarrior tasks tagged +remind. A reminder waits
+# until its time, then the sketchybar reminders widget shows it as due.
+#
+# Compatible with bash 3.2 (macOS system bash) and later.
+
+set -euo pipefail
+
+TAG=remind
+FILTER=("+$TAG" "(" status:pending or status:waiting ")")
+REPORT_OVERRIDES=(
+  rc.report.reminders.columns=id,wait.relative,wait,description
+  rc.report.reminders.labels=ID,In,At,Reminder
+  rc.report.reminders.sort=wait+
+  "rc.report.reminders.dateformat=a H:N"
+  "rc.report.reminders.filter=${FILTER[*]}"
+)
+
+usage() {
+  cat <<'EOF'
+Usage:
+  remind <when> <text...>   Add a reminder. <when> is a Taskwarrior date or
+                            duration: 30min, 2h, tomorrow+9h, 17:00, friday.
+  remind [list]             List due and waiting reminders.
+  remind done <id|uuid>...  Complete reminders.
+  remind export             Print due and waiting reminders as JSON.
+EOF
+}
+
+# Taskwarrior reads "30m" as 30 months, but a reminder almost always means minutes.
+normalize_when() {
+  local when=$1
+
+  if [[ $when =~ ^[0-9]+m$ ]]; then
+    echo "${when%m}min"
+  else
+    echo "$when"
+  fi
+}
+
+list_reminders() {
+  task rc.verbose=label,footnote "${REPORT_OVERRIDES[@]}" "$@" reminders
+}
+
+add_reminder() {
+  local when
+  when=$(normalize_when "$1")
+  shift
+
+  task rc.verbose=nothing add "+$TAG" "wait:$when" -- "$*"
+  list_reminders +LATEST
+}
+
+complete_reminders() {
+  if [[ $# -eq 0 ]]; then
+    usage >&2
+    return 2
+  fi
+
+  task "+$TAG" "$@" done
+}
+
+export_reminders() {
+  task rc.verbose=nothing rc.json.array=on "${FILTER[@]}" export
+}
+
+main() {
+  local command=${1:-list}
+
+  case $command in
+    list)
+      list_reminders
+      ;;
+    done)
+      shift
+      complete_reminders "$@"
+      ;;
+    export)
+      export_reminders
+      ;;
+    -h | --help | help)
+      usage
+      ;;
+    *)
+      if [[ $# -lt 2 ]]; then
+        usage >&2
+        return 2
+      fi
+
+      add_reminder "$@"
+      ;;
+  esac
+}
+
+main "$@"

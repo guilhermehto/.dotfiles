@@ -178,6 +178,23 @@ sketchybar --add item taskwarrior left                          \
                              label.color=$TEXT_COLOR              \
                              padding_left=8
 
+### Reminders
+#
+sketchybar --add event reminders_changed                                        \
+           --add item reminders left                                            \
+           --set reminders update_freq=30                                       \
+                           script="$PLUGIN_DIR/reminders.sh"                    \
+                           click_script="sketchybar --set \$NAME popup.drawing=toggle" \
+                           label.font="$FONT:Regular:12.0"                      \
+                           icon.font="$FONT:Bold:14.0"                          \
+                           label.color=$TEXT_COLOR                              \
+                           padding_left=8                                       \
+                           popup.background.color=$BASE_COLOR                   \
+                           popup.background.border_color=$SURFACE_COLOR_2       \
+                           popup.background.border_width=1                      \
+                           popup.background.corner_radius=12                    \
+           --subscribe reminders reminders_changed mouse.exited.global
+
 if [ -r "$HOME/.config/work/sketchybarrc" ]; then
   source "$HOME/.config/work/sketchybarrc"
 fi
