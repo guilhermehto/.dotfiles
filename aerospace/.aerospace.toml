@@ -4,6 +4,10 @@
 # It's not necessary to copy all keys to your config.
 # If the key is missing in your config, "default-config.toml" will serve as a fallback
 
+# Config version for compatibility and deprecations
+# See: https://nikitabobko.github.io/AeroSpace/guide#config-version
+config-version = 2
+
 # You can use it to add commands that run after login to macOS user session.
 # 'start-at-login' needs to be 'true' for 'after-login-command' to work
 # Available commands: https://nikitabobko.github.io/AeroSpace/commands
@@ -46,6 +50,12 @@ key-mapping.preset = 'qwerty'
 # See https://nikitabobko.github.io/AeroSpace/commands#move-mouse
 on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
 
+# Workspaces that stay alive even when they contain no windows
+# Since 'config-version = 2' the fallback is [] instead of inferring them from the bindings
+persistent-workspaces = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B',
+                         'C', 'D', 'E', 'F', 'G', 'I', 'M', 'N', 'O', 'P', 'Q',
+                         'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z']
+
 # Gaps between windows (inner-*) and between monitor edges (outer-*).
 # Possible values:
 # - Constant:     gaps.outer.top = 8
@@ -58,8 +68,8 @@ inner.horizontal = 12
 inner.vertical =   12
 outer.left =       12
 outer.bottom =     12
-# outer.top =        22
-outer.top = [{ monitor.secondary = 52 }, 52]
+outer.top =        22
+# outer.top = [{ monitor.secondary = 52 }, 52]
 outer.right =      12
 
 # Keep primary workspaces on main display and dedicate T, G, B to second monitor
