@@ -46,7 +46,12 @@ Write to me in ASD-STE100 Simplified Technical English (STE). Use it for chat re
 - Treat the worktree as shared.
 - Never revert unrelated changes.
 - Do not commit, amend, or push unless explicitly asked.
-- Prefer concrete evidence over speculation.
+- Prefer concrete evidence over speculation. Facts established earlier in the conversation are evidence.
+- For a question, answer from the conversation history first. Run tools only when:
+  - the history cannot answer it, or
+  - the files changed after the fact was established (a merge, a rebase, an edit), or
+  - I ask for a check.
+- If the history answer can be stale (for example, it comes from a compaction summary), give the answer first. Then name the risk and offer the check. Do not run the check without my request.
 - If unsure, say what is known, what is unknown, and the next check.
 - Do not add comments to code unless necessary.
 
