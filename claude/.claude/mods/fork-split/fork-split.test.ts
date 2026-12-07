@@ -11,6 +11,7 @@ const FINDINGS: ModelForkResult = { isAnswered: true, text: FINDINGS_TEXT, usage
 const DELIVERED: SessionSendResult = { isDelivered: true }
 
 type SentMessage = { to: string; text: string }
+type ForkTraffic = { forkPrompts: string[]; sent: SentMessage[] }
 
 function engineBeneath(on: On, exitCode: number, stderr = ''): (readonly string[])[] {
   const runs: (readonly string[])[] = []
@@ -27,17 +28,22 @@ function engineBeneath(on: On, exitCode: number, stderr = ''): (readonly string[
   return runs
 }
 
-function forkBeneath(on: On, findings: ModelForkResult, delivery: SessionSendResult): SentMessage[] {
+function forkBeneath(on: On, findings: ModelForkResult, delivery: SessionSendResult): ForkTraffic {
+  const forkPrompts: string[] = []
   const sent: SentMessage[] = []
 
-  on('model.fork', () => ({ value: findings }))
+  on('model.fork', (_, e) => {
+    forkPrompts.push(e.prompt)
+
+    return { value: findings }
+  })
   on('session.send', (_, e) => {
     sent.push({ to: e.to, text: e.text })
 
     return delivery
   })
 
-  return sent
+  return { forkPrompts, sent }
 }
 
 function promptsBeneath(on: On): (readonly string[] | undefined)[] {
@@ -128,7 +134,7 @@ test('leaves prompts outside a fork as typed', async ($, on) => {
 test('sends the findings to the main session and closes the fork pane', async ($, on) => {
   mock.env(on, FORK_ENV)
   const runs = engineBeneath(on, 0)
-  const sent = forkBeneath(on, FINDINGS, DELIVERED)
+  const { sent } = forkBeneath(on, FINDINGS, DELIVERED)
 
   const { text } = await runCommand($, 'handoff')
 
@@ -137,6 +143,28 @@ test('sends the findings to the main session and closes the fork pane', async ($
   expect(sent[0]?.to).toContain(PARENT_SESSION_ID)
   expect(sent[0]?.text).toContain(FINDINGS_TEXT)
   expect(runs).toEqual([['zellij', 'action', 'close-pane', '--pane-id', '3']])
+})
+
+test('asks the note writer to turn the last message into requests for the main session', async ($, on) => {
+  mock.env(on, FORK_ENV)
+  engineBeneath(on, 0)
+  const { forkPrompts } = forkBeneath(on, FINDINGS, DELIVERED)
+
+  await runCommand($, 'handoff', '  change 1 and 2 to X and capture this in our vault  ')
+
+  expect(forkPrompts).toHaveLength(1)
+  expect(forkPrompts[0]).toContain('\nchange 1 and 2 to X and capture this in our vault\n')
+})
+
+test('writes the note from the discussion alone when no last message is given', async ($, on) => {
+  mock.env(on, FORK_ENV)
+  engineBeneath(on, 0)
+  const { forkPrompts } = forkBeneath(on, FINDINGS, DELIVERED)
+
+  await runCommand($, 'handoff', '   ')
+
+  expect(forkPrompts).toHaveLength(1)
+  expect(forkPrompts[0]).not.toContain('last message')
 })
 
 test('keeps the fork pane open when the main session does not get the findings', async ($, on) => {
@@ -163,7 +191,7 @@ test('reports the zellij error when the fork pane does not close', async ($, on)
 test('asks for a discussion first when the fork has nothing to hand off', async ($, on) => {
   mock.env(on, FORK_ENV)
   const runs = engineBeneath(on, 0)
-  const sent = forkBeneath(on, { isAnswered: false, reason: 'nothing-to-fork' }, DELIVERED)
+  const { sent } = forkBeneath(on, { isAnswered: false, reason: 'nothing-to-fork' }, DELIVERED)
 
   const { text } = await runCommand($, 'handoff')
 
@@ -175,7 +203,7 @@ test('asks for a discussion first when the fork has nothing to hand off', async 
 test('refuses to hand off from a session that fork-split did not open', async ($, on) => {
   mock.env(on, { ZELLIJ: '0', ZELLIJ_PANE_ID: '3' })
   const runs = engineBeneath(on, 0)
-  const sent = forkBeneath(on, FINDINGS, DELIVERED)
+  const { sent } = forkBeneath(on, FINDINGS, DELIVERED)
 
   const { text } = await runCommand($, 'handoff')
 

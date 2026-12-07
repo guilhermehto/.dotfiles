@@ -14,12 +14,26 @@ function forkNote(parentSessionId: string): string {
   return `This is a side discussion forked with /fork-split from session ${parentSessionId}. The first prompt with this note starts the side discussion.`
 }
 
-function handoffPrompt(parentSessionId: string): string {
+function lastMessageLines(lastMessage: string): string[] {
+  if (lastMessage === '') {
+    return []
+  }
+
+  return [
+    'The person added this last message to the handoff:',
+    lastMessage,
+    'End the note with what the person asks the main session to do, as concrete requests.',
+    'Resolve its references to the side discussion, such as numbered items or "this", to the things they name.',
+  ]
+}
+
+function handoffPrompt(parentSessionId: string, lastMessage: string): string {
   return [
     `Write a handoff note for session ${parentSessionId}, the main session this side discussion was forked from.`,
     `Cover only the side discussion: the prompts with a note that names session ${parentSessionId}, and the replies to them.`,
     'State the main question or questions, then the conclusions and findings.',
     'Leave out the back-and-forth, the dead ends, and what the main session already knows.',
+    ...lastMessageLines(lastMessage),
     'Do not use tools. Reply with the note alone.',
   ].join('\n')
 }
@@ -74,6 +88,7 @@ export const register: Register = on => {
     await $.command.register({
       name: 'handoff',
       description: 'Send the findings of this fork to the main session and close the pane',
+      argumentHint: '[last message]',
     })
 
     return next(e)
@@ -104,14 +119,14 @@ export const register: Register = on => {
     return next({ ...e, context: [...(e.context ?? []), forkNote(parentSessionId)] })
   })
 
-  on('command.run', { command: 'handoff' }, async $ => {
+  on('command.run', { command: 'handoff' }, async ($, e) => {
     const parentSessionId = await readParentSessionId($)
 
     if (parentSessionId === undefined) {
       return { text: 'This session was not opened by /fork-split, so there is no main session to hand off to.' }
     }
 
-    const note = await $.model.fork({ prompt: handoffPrompt(parentSessionId) })
+    const note = await $.model.fork({ prompt: handoffPrompt(parentSessionId, e.args.trim()) })
 
     if (!note.isAnswered && note.reason === 'nothing-to-fork') {
       return { text: 'Nothing to hand off yet. Discuss something in this fork first.' }
