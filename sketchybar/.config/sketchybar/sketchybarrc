@@ -66,15 +66,13 @@ PINK_COLOR=0xff957fb8
 # If you are looking for other colors, see the color picker:
 # https://felixkratz.github.io/SketchyBar/config/tricks#color-picker
 
-sketchybar --bar height=40        \
-                 y_offset=6       \
-                 blur_radius=50   \
-                 corner_radius=22 \
-                 margin=12        \
-                 position=top     \
-                 sticky=off       \
-                 padding_left=10  \
-                 padding_right=10 \
+BAR_HEIGHT=32
+
+sketchybar --bar height=$BAR_HEIGHT \
+                 position=top       \
+                 sticky=off         \
+                 padding_left=0     \
+                 padding_right=8    \
                  color=$BASE_COLOR
 
 ##### Changing Defaults #####
@@ -85,13 +83,15 @@ sketchybar --bar height=40        \
 sketchybar --default updates=when_shown                    \
                      drawing=on                            \
                      label.color=$TEXT_COLOR               \
-                     icon.color=$ICON_COLOR                \
-                     icon.font="$FONT:Bold:17.0"           \
-                     label.font="$FONT:Bold:14.0"          \
+                     icon.color=$SURFACE_COLOR_2           \
+                     icon.font="$FONT:Bold:14.0"           \
+                     label.font="$FONT:Regular:12.0"       \
+                     padding_left=8                        \
+                     padding_right=4                       \
                      label.padding_left=0                  \
-                     label.padding_right=8                 \
+                     label.padding_right=0                 \
                      icon.padding_left=0                   \
-                     icon.padding_right=8
+                     icon.padding_right=6
 
 SPACE_ICONS=("1" "2" "3" "4" "5" "6" "7" "8" "9" "10")
 
@@ -101,12 +101,15 @@ do
   sketchybar --add space space.$sid left                                 \
              --set space.$sid associated_space=$sid                      \
                               icon=${SPACE_ICONS[i]}                     \
-                              icon.padding_left=8                        \
-                              icon.padding_right=8                       \
-                              background.padding_left=5                  \
-                              background.padding_right=5                 \
-                              background.color=$SURFACE_COLOR             \
-                              background.height=22                       \
+                              icon.font="$FONT:Bold:12.0"                \
+                              icon.color=$SURFACE_COLOR_2                \
+                              icon.highlight_color=$BASE_COLOR           \
+                              icon.padding_left=12                       \
+                              icon.padding_right=12                      \
+                              padding_left=0                             \
+                              padding_right=0                            \
+                              background.color=$ICON_COLOR               \
+                              background.height=$BAR_HEIGHT              \
                               background.drawing=off                     \
                               label.drawing=off                          \
                               script="$PLUGIN_DIR/space.sh"              \
@@ -117,53 +120,35 @@ do
 #### PLUGINS ####
 #################
 
-### Date
-#
-sketchybar --add item date right                              \
-           --set date   update_freq=10                        \
-                         script="$PLUGIN_DIR/date.sh"         \
-                         label.font="$FONT:Bold:12.0"       \
-                         icon.font="$FONT:Bold:14.0"        \
-                         y_offset=6
-
 ### Clock
 #
 sketchybar --add item clock right                              \
            --set clock   update_freq=10                        \
                          script="$PLUGIN_DIR/clock.sh"         \
-                         label.font="$FONT:Regular:12.0"       \
-                         icon.font="$FONT:Regular:12.0"        \
-                         y_offset=-8 \
-                         background.padding_right=-66
+                         icon.drawing=off                      \
+                         label.font="$FONT:Bold:12.0"
+
+### Date
+#
+sketchybar --add item date right                               \
+           --set date    update_freq=10                        \
+                         script="$PLUGIN_DIR/date.sh"
 
 ### Network
 #
-sketchybar --add item  network.up right                              \
-           --set       network.up script="$PLUGIN_DIR/wifi.sh"       \
-                                  update_freq=1                      \
-                                  padding_left=2                     \
-                                  padding_right=2                    \
-                                  background.border_width=0          \
-                                  background.height=24               \
-                                  icon=⇡                             \
-                                  label.font="$FONT:Bold:10.0"       \
-                                  icon.font="$FONT:Bold:12.0"        \
-                                  icon.color=$PINK_COLOR \
-                                  y_offset=7 \
-                                                                     
 sketchybar --add item  network.down right                            \
            --set       network.down script="$PLUGIN_DIR/wifi.sh"     \
                                update_freq=1                         \
-                               padding_left=8                        \
-                               padding_right=2                       \
-                               background.border_width=0             \
-                               background.height=24                  \
                                icon=⇣                                \
-                               label.font="$FONT:Bold:10.0"          \
                                icon.font="$FONT:Bold:12.0"           \
-                               icon.color=$GREEN_COLOR               \
-                               y_offset=-7                           \
-                               background.padding_right=-82         
+                               icon.color=$GREEN_COLOR
+
+sketchybar --add item  network.up right                              \
+           --set       network.up script="$PLUGIN_DIR/wifi.sh"       \
+                                  update_freq=1                      \
+                                  icon=⇡                             \
+                                  icon.font="$FONT:Bold:12.0"        \
+                                  icon.color=$PINK_COLOR
 
 ### Disk
 #
@@ -176,18 +161,15 @@ sketchybar    --add item disk_percentage right \
 #
 sketchybar --add item system.label left                                         \
            --set system.label script="sketchybar --set \$NAME label=\"\$INFO\"" \
+                              label.font="$FONT:Bold:12.0"                      \
+                              padding_left=12                                   \
            --subscribe system.label front_app_switched
 
 ### Taskwarrior
 #
 sketchybar --add item taskwarrior left                          \
            --set taskwarrior update_freq=10                     \
-                             script="$PLUGIN_DIR/taskwarrior.sh" \
-                             label.font="$FONT:Regular:12.0"    \
-                             icon.font="$FONT:Bold:14.0"        \
-                             icon.color=$SAPPHIRE_COLOR          \
-                             label.color=$TEXT_COLOR              \
-                             padding_left=8
+                             script="$PLUGIN_DIR/taskwarrior.sh"
 
 ### Reminders
 #
@@ -196,14 +178,9 @@ sketchybar --add event reminders_changed                                        
            --set reminders update_freq=30                                       \
                            script="$PLUGIN_DIR/reminders.sh"                    \
                            click_script="sketchybar --set \$NAME popup.drawing=toggle" \
-                           label.font="$FONT:Regular:12.0"                      \
-                           icon.font="$FONT:Bold:14.0"                          \
-                           label.color=$TEXT_COLOR                              \
-                           padding_left=8                                       \
                            popup.background.color=$BASE_COLOR                   \
                            popup.background.border_color=$SURFACE_COLOR_2       \
                            popup.background.border_width=1                      \
-                           popup.background.corner_radius=12                    \
            --subscribe reminders reminders_changed mouse.exited.global
 
 if [ -r "$HOME/.config/work/sketchybarrc" ]; then

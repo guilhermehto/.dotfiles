@@ -5,5 +5,5 @@
 # focused application in the $INFO variable:
 # https://felixkratz.github.io/SketchyBar/config/events#events-and-scripting
 
-sketchybar --set $NAME background.drawing=$SELECTED
+sketchybar --set $NAME background.drawing=$SELECTED icon.highlight=$SELECTED
 

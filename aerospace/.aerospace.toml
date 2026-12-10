@@ -68,8 +68,8 @@ inner.horizontal = 12
 inner.vertical =   12
 outer.left =       12
 outer.bottom =     12
-outer.top =        22
-# outer.top = [{ monitor.secondary = 52 }, 52]
+# outer.top =        22
+outer.top = [{ monitor.secondary = 44 }, 44]
 outer.right =      12
 
 # Keep primary workspaces on main display and dedicate T, G, B to second monitor
