@@ -1,48 +1,44 @@
-# Colors (Tokyo Night Storm)
-# Upstream: https://github.com/folke/tokyonight.nvim/raw/main/extras/alacritty/tokyonight_storm.toml
+# Colors (Kanagawa Wave)
+# Upstream: https://github.com/rebelot/kanagawa.nvim/raw/master/extras/alacritty/kanagawa_wave.toml
 
 # Default colors
 [colors.primary]
-background = '#24283b'
-foreground = '#c0caf5'
-
-[colors.cursor]
-text   = '#24283b'
-cursor = '#c0caf5'
+background = '#1f1f28'
+foreground = '#dcd7ba'
 
 [colors.selection]
-text       = '#c0caf5'
-background = '#2e3c64'
+text       = '#c8c093'
+background = '#2d4f67'
 
 # Normal colors
 [colors.normal]
-black   = '#1d202f'
-red     = '#f7768e'
-green   = '#9ece6a'
-yellow  = '#e0af68'
-blue    = '#7aa2f7'
-magenta = '#bb9af7'
-cyan    = '#7dcfff'
-white   = '#a9b1d6'
+black   = '#090618'
+red     = '#c34043'
+green   = '#76946a'
+yellow  = '#c0a36e'
+blue    = '#7e9cd8'
+magenta = '#957fb8'
+cyan    = '#6a9589'
+white   = '#c8c093'
 
 # Bright colors
 [colors.bright]
-black   = '#414868'
-red     = '#ff899d'
-green   = '#9fe044'
-yellow  = '#faba4a'
-blue    = '#8db0ff'
-magenta = '#c7a9ff'
-cyan    = '#a4daff'
-white   = '#c0caf5'
+black   = '#727169'
+red     = '#e82424'
+green   = '#98bb6c'
+yellow  = '#e6c384'
+blue    = '#7fb4ca'
+magenta = '#938aa9'
+cyan    = '#7aa89f'
+white   = '#dcd7ba'
 
 [[colors.indexed_colors]]
 index = 16
-color = '#ff9e64'
+color = '#ffa066'
 
 [[colors.indexed_colors]]
 index = 17
-color = '#db4b4b'
+color = '#ff5d62'
 
 [env]
 TERM = "xterm-256color"

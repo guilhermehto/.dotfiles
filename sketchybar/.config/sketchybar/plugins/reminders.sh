@@ -6,9 +6,9 @@ REMIND="$HOME/.local/bin/remind"
 MAX_LENGTH=40
 DELAYS=(15min 30min 1h 2h 4h tomorrow+9h)
 
-RED=0xfff7768e
-SAPPHIRE=0xff7dcfff
-MUTED=0xff565f89
+RED=0xffe46876
+SAPPHIRE=0xff7fb4ca
+MUTED=0xff727169
 
 DUE_ICON="󰂞"
 WAITING_ICON="󰂚"

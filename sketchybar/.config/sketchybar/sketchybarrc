@@ -38,15 +38,26 @@ FONT="AzeretMono Nerd Font"
 # PINK_COLOR=0xffd2a6ff
 
 # Tokyo Night Storm
-BASE_COLOR=0xff1f2335
-SURFACE_COLOR=0xff292e42
-SURFACE_COLOR_2=0xff565f89
-TEXT_COLOR=0xffc0caf5
-ICON_COLOR=0xffff9e64
-RED_COLOR=0xfff7768e
-GREEN_COLOR=0xff9ece6a
-SAPPHIRE_COLOR=0xff7dcfff
-PINK_COLOR=0xffbb9af7
+# BASE_COLOR=0xff1f2335
+# SURFACE_COLOR=0xff292e42
+# SURFACE_COLOR_2=0xff565f89
+# TEXT_COLOR=0xffc0caf5
+# ICON_COLOR=0xffff9e64
+# RED_COLOR=0xfff7768e
+# GREEN_COLOR=0xff9ece6a
+# SAPPHIRE_COLOR=0xff7dcfff
+# PINK_COLOR=0xffbb9af7
+
+# Kanagawa Wave
+BASE_COLOR=0xff16161d
+SURFACE_COLOR=0xff2a2a37
+SURFACE_COLOR_2=0xff727169
+TEXT_COLOR=0xffdcd7ba
+ICON_COLOR=0xffffa066
+RED_COLOR=0xffe46876
+GREEN_COLOR=0xff98bb6c
+SAPPHIRE_COLOR=0xff7fb4ca
+PINK_COLOR=0xff957fb8
 
 ##### Bar Appearance #####
 # Configuring the general appearance of the bar, these are only some of the

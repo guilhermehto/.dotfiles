@@ -4,8 +4,8 @@ options=(
 	style=round
 	width=8.0
 	hidpi=on
-	active_color=0xffbb9af7
-	inactive_color=0xff3b4261
+	active_color=0xff957fb8
+	inactive_color=0xff54546d
 	blacklist=Loom
 )
 

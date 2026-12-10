@@ -24,11 +24,11 @@ if [ "$TASK_COUNT" -gt 0 ] 2>/dev/null; then
   fi
 
   ICON="󰄬"
-  ICON_COLOR="0xff9ece6a"
+  ICON_COLOR="0xff98bb6c"
 else
   LABEL="No active tasks"
   ICON="󰒲"
-  ICON_COLOR="0xff565f89"
+  ICON_COLOR="0xff727169"
 fi
 
 sketchybar --set $NAME label="$LABEL" icon="$ICON" icon.color="$ICON_COLOR"

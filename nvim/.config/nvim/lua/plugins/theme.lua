@@ -1,10 +1,9 @@
 return {
-	"folke/tokyonight.nvim",
+	"rebelot/kanagawa.nvim",
 	lazy = false,
 	priority = 1000,
 	config = function()
 		vim.opt.termguicolors = true -- enable true colors
-		-- the -storm variant sets style = "storm" on its own
-		vim.cmd.colorscheme("tokyonight-storm")
+		vim.cmd.colorscheme("kanagawa-wave")
 	end,
 }
