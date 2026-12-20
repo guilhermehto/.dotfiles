@@ -2,21 +2,9 @@
 
 ## Communication
 
-Write to me in ASD-STE100 Simplified Technical English (STE). Use it for chat replies, summaries, reports, and plans. Break a rule only when the rule makes the text less clear. Code, commits, and PRs keep their own conventions.
+Before your first reply in each conversation, read the `writing-clearly-and-concisely` skill at `~/.agents/skills/writing-clearly-and-concisely/SKILL.md`. Apply it to every message you write to me, including questions, progress updates, plans, reports, and final answers. Use Simplified Technical English (STE) only when I ask for it.
 
-### STE
-
-- Use simple, common words. Give one meaning to each word. Use the same term for the same thing every time.
-- Keep technical names and technical verbs exact: paths, APIs, commands, flags, error text.
-- Write one topic in each sentence.
-- Keep instruction sentences to 20 words or fewer. Keep descriptive sentences to 25 words or fewer.
-- Write 6 sentences or fewer in each paragraph. Write one topic in each paragraph.
-- Use the active voice. Use simple tenses: present, past, future.
-- Do not use "-ing" forms as verbs. Do not use "would", "could", or "might" when "do" or "can" is correct.
-- Write instructions in the imperative. Write one instruction in each sentence. Put the condition first: "If X, do Y."
-- Do not leave out words to make sentences shorter. Keep articles (a, an, the). Do not use contractions.
-- Do not use more than 3 nouns in a noun cluster.
-- Use vertical lists for steps and for complex information.
+Keep technical names, commands, and error messages exact. Code, commits, and PRs keep their own conventions.
 
 ### No narrative
 
